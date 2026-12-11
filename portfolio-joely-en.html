@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joely Silva · Generative AI Architect</title>
+  <meta name="description" content="Portfolio of Joely Silva, generative AI architect and full stack developer. Agents in production, RAG at scale, OpenCode, Trama and ListCompry." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Joely Silva · Generative AI Architect" />
+  <meta property="og:description" content="Agents in production, RAG at scale and the foundation that gets the whole team using AI. Timeline, projects, stack and certifications." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Joely Silva",
+    "jobTitle": "Generative AI architect and full stack developer",
+    "email": "mailto:sjoely131@gmail.com",
+    "telephone": "+5588981522648",
+    "address": { "@type": "PostalAddress", "addressLocality": "Juazeiro do Norte", "addressRegion": "CE", "addressCountry": "BR" },
+    "sameAs": [
+      "https://www.linkedin.com/in/joely-silva/",
+      "https://medium.com/@sjoely131",
+      "https://www.credly.com/users/joely-silva.cdc50246",
+      "https://skillsprofile.skillbuilder.aws/user/joely-sensedia"
+    ]
+  }
+  </script>
+  <style>
+:root {
+  /* ─── Surface (3 levels) ──────────────────────────────────────────
+   * Apple's binary section rhythm alternates pure white retail/hero
+   * canvases with pale Apple gray feature fields. We bind --bg to
+   * the white canvas (the most common default Apple page background)
+   * and --surface to the pale gray that cards and feature bands lift
+   * onto. --surface-warm is bound to a real third tier (#fbfbfd) —
+   * the near-white brightness shift that appears between hero and
+   * pale-gray bands on apple.com. Collapsing it to var(--surface)
+   * would erase a real brand feature, so we keep it independent. */
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-warm: #fbfbfd;
+
+  /* ─── Foreground ramp (4 levels) ─────────────────────────────────
+   * Apple's text neutrals are explicitly named in DESIGN.md §2:
+   * Near-Black Ink (primary), Utility Dark Gray (secondary text /
+   * dark-neutral surfaces in store contexts), Secondary Neutral Gray
+   * (helper copy / tertiary metadata), Mid Border Gray (the strongest
+   * neutral, used for stronger field outlines and the most-restrained
+   * caption tier). We bind all four — Apple genuinely walks the full
+   * ramp, so collapsing --fg-2 or --meta to siblings would flatten
+   * the brand.
+   *
+   * Note that none of these are pure black (#000000). #000000 is
+   * reserved for hero canvases and dark chapters; for body type on
+   * white, #1d1d1f gives the slight warmth that reads as Apple. */
+  --fg: #1d1d1f;
+  --fg-2: #424245;
+  --muted: #6e6e73;
+  --meta: #86868b;
+
+  /* ─── Border (2 levels) ──────────────────────────────────────────
+   * Soft Border Gray (#d2d2d7) is Apple's default divider weight and
+   * card-edge color. --border-soft is bound to a lighter near-neutral
+   * (#e8e8ed) for inner row separators in dense retail tables and
+   * configurator option lists, where the d2d2d7 hairline would
+   * over-compete with the option labels. */
+  --border: #d2d2d7;
+  --border-soft: #e8e8ed;
+
+  /* ─── Accent ──────────────────────────────────────────────────────
+   * Apple Action Blue — the system's only persistent chromatic move.
+   * DESIGN.md §7 ("Don't introduce broad secondary accent palettes
+   * that compete with Apple blue") makes this a one-color brand for
+   * action and link semantics; the schema's hard cap of ≤2 visible
+   * accent uses per screen aligns naturally. */
+  --accent: #0071e3;
+  --accent-on: #ffffff; /* white label on the blue fill */
+
+  /* ─── Accent states ───────────────────────────────────────────────
+   * Apple's live primary buttons LIGHTEN on hover (the blue gains
+   * luminance) and darken on press. The schema's default black-mix
+   * formula would fight that motion, so we hand-pick both values:
+   *   - hover: #0077ed (≈ 4% brighter than --accent)
+   *   - active: #0066cc (the documented Body Link Blue from DESIGN.md
+   *             §2, which doubles cleanly as the press tone)
+   *
+   * Schema rule: every brand provides --accent-hover and
+   * --accent-active. The binding strategy (formula / hand-picked /
+   * identity) is brand-decided. Default uses formulas; kami uses
+   * identity + hand-picked; Apple uses hand-picked in both
+   * directions. */
+  --accent-hover: #0077ed;
+  --accent-active: #0066cc;
+
+  /* ─── Semantic ────────────────────────────────────────────────────
+   * Apple's DESIGN.md §2 explicitly notes "no distinct semantic
+   * palette was consistently visible in the extracted surface set" —
+   * so we inherit the schema defaults verbatim. Apple artifacts
+   * almost never need success / warn / danger; when they do, the
+   * defaults are restrained enough not to fight the blue accent.
+   * Reserve under 5% of any surface area regardless. */
+  --success: #16a34a;
+  --warn:    #eab308;
+  --danger:  #dc2626;
+
+  /* ─── Typography ──────────────────────────────────────────────────
+   * Apple's documented split is two SF Pro families: SF Pro Display
+   * for hero / merchandising headings, SF Pro Text for navigation,
+   * controls, and dense commerce copy. We mirror the exact published
+   * fallback chain (SF Pro Icons → Helvetica Neue → Helvetica → Arial
+   * → sans-serif) so artifacts rendered on non-macOS clients land on
+   * the closest practical substitute.
+   *
+   * SF Mono leads the monospace stack — Apple's brand mono — with
+   * the schema fallbacks behind it for portability. */
+  --font-display:
+    "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body:
+    "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:
+    "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale (px) — derived from DESIGN.md §3 hierarchy table.
+   * Apple's body baseline is 17px (NOT the 16px web norm) because
+   * SF Pro Text was metrically tuned at 17 for Retina; rebinding
+   * --text-base to anything else collapses the brand's reading
+   * texture. The display ceiling is the 80px Hero Display XL. */
+  --text-xs:   12px;   /* Micro UI — fine print, micro labels */
+  --text-sm:   14px;   /* Control Label — buttons, helper labels */
+  --text-base: 17px;   /* Body Primary — Apple's reading baseline */
+  --text-lg:   21px;   /* Link/Action Heading — large promo links */
+  --text-xl:   28px;   /* Card/Product Title — tile-level naming */
+  --text-2xl:  40px;   /* Product Heading — campaign section titles */
+  --text-3xl:  56px;   /* Hero Display L — homepage hero moments */
+  --text-4xl:  80px;   /* Hero Display XL — Environment / store hero */
+
+  /* Apple's leading envelope is unusually tight at the top of the
+   * scale (display sizes ride at 1.00–1.10) and unusually airy in
+   * the body (1.47, well above the web 1.4 default). Both numbers
+   * come straight from DESIGN.md §3. */
+  --leading-body:  1.47;   /* SF Pro Text body, 17px */
+  --leading-tight: 1.05;   /* Hero Display XL ceiling */
+
+  /* Display tracking compresses to -0.015em — the famous Apple
+   * machined-headline feel. DESIGN.md §3 lists -1.2px on 80px
+   * (≈ -0.015em); we bind a single em-value so the same rule applies
+   * across the display tiers. Body type runs at 0 / -0.374px and is
+   * left to component-level rules so as not to hurt readability. */
+  --tracking-display: -0.015em;
+
+  /* ─── Spacing ─────────────────────────────────────────────────────
+   * Apple's underlying grid is 8px (DESIGN.md §5), with utility
+   * micro-steps (2/4/6/7/8/9/10) for precision alignment. The shared
+   * schema's 4-8-12-16-20-24-32-48 scale fits cleanly — we inherit
+   * the defaults. Component-internal values that don't match a token
+   * (Apple's 14px or 17px utility intervals) stay inline at the
+   * call site rather than spawning extra spacing tokens. */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+
+  /* ─── Section rhythm ──────────────────────────────────────────────
+   * Apple's billboard chapters lean noticeably more generous than the
+   * schema default of 80px — broad top/bottom breathing room is what
+   * lets product imagery dominate the page. We bind 100/64/40, a
+   * slightly wider envelope than default's 80/48/32. */
+  --section-y-desktop: 100px;
+  --section-y-tablet:  64px;
+  --section-y-phone:   40px;
+
+  /* ─── Radius ──────────────────────────────────────────────────────
+   * Apple uses purposeful radius tiers (DESIGN.md §5 §7 — "don't
+   * flatten all corners to a single radius"). The mapping:
+   *   --radius-sm   → 8px   compact controls and fields
+   *   --radius-md   → 12px  standard buttons, configurator chips
+   *   --radius-lg   → 18px  cards, module frames, commerce panels
+   *   --radius-pill → 980px Apple's signature capsule CTA — we keep
+   *                          the literal value rather than collapse
+   *                          to 9999px because the number itself is
+   *                          a brand-recognisable detail in Apple's
+   *                          published CSS.
+   *
+   * The 28-36px spotlight tier and the 56px capsule sub-tier are
+   * component-internal one-offs and stay inline — they do not earn
+   * their own tokens until a second use appears. */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-pill: 980px;
+
+  /* ─── Elevation (3 levels) ────────────────────────────────────────
+   * Apple uses depth sparingly (DESIGN.md §6 — "depth is intentionally
+   * restrained"). Three sanctioned levels:
+   *   - flat   → none (the default; tonal contrast does the work)
+   *   - ring   → 0 0 0 1px var(--border) (border-led containment in
+   *              dense retail contexts)
+   *   - raised → 0 12px 32px rgba(0,0,0,0.08) (the soft Apple card
+   *              shadow; rgba 0.08 is the lower bound from DESIGN.md
+   *              §6's "0.08 → 0.22" range, which keeps cards from
+   *              feeling Material-flavoured)
+   *
+   * No fourth level — that would be the Material/neumorphism stack
+   * Apple consciously avoids. */
+  --elev-flat:   none;
+  --elev-ring:   0 0 0 1px var(--border);
+  --elev-raised: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+  /* ─── Focus ring ──────────────────────────────────────────────────
+   * Apple's keyboard-focus signal is a soft blue glow at the action
+   * accent (DESIGN.md §6 — "Blue focus signal (#0071e3) for keyboard
+   * and selection emphasis"). We use a 4px ring at ~35% accent
+   * opacity, slightly larger than the schema's 3px default so it
+   * reads as the deliberate Apple halo rather than a generic outline.
+   * Implemented as a box-shadow so it layers outside the element
+   * without affecting layout. */
+  --focus-ring: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 65%);
+
+  /* ─── Motion ──────────────────────────────────────────────────────
+   * Apple transitions decelerate hard and settle — never bounce,
+   * never spring past the target. We override the schema default
+   * easing with cubic-bezier(0.28, 0, 0.22, 1), the curve Apple
+   * uses on apple.com for hover and section reveals; --motion-base
+   * is bumped from 200ms → 220ms because Apple's micro-interactions
+   * carry slightly more cinematic weight than the web default.
+   * --motion-fast stays at 150ms for true micro-states (hover tints,
+   * focus, kbd press feedback). */
+  --motion-fast:   150ms;
+  --motion-base:   220ms;
+  --ease-standard: cubic-bezier(0.28, 0, 0.22, 1);
+
+  /* ─── Layout ──────────────────────────────────────────────────────
+   * Apple's marketing core is a constrained readable column with
+   * generous outer margins (DESIGN.md §5). 1024px max keeps lines
+   * inside the SF Pro Text comfortable-measure ceiling (~80ch at
+   * 17px) while leaving the chapter band full-bleed. Gutters step
+   * 22 → 18 → 16 across desktop / tablet / phone — slightly tighter
+   * than default to honor Apple's "broad horizontal breathing room
+   * but column-disciplined content" balance. */
+  --container-max:            1024px;
+  --container-gutter-desktop: 22px;
+  --container-gutter-tablet:  18px;
+  --container-gutter-phone:   16px;
+
+  /* Aliases derivados do contrato, para os capítulos escuros. */
+  --bg-dark: #000000;
+  --on-dark: var(--surface);
+  --on-dark-muted: color-mix(in oklab, var(--surface) 66%, transparent);
+  --border-dark: color-mix(in oklab, var(--surface) 16%, transparent);
+  --surface-dark: color-mix(in oklab, var(--surface) 7%, var(--bg-dark));
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+  --fg-soft: color-mix(in oklab, var(--fg) 5%, transparent);
+  --shadow-soft: 0 1px 3px color-mix(in oklab, var(--fg) 14%, transparent);
+}
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { margin: 0; text-wrap: pretty; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); text-wrap: balance; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent-soft); color: var(--fg); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--fg); color: var(--surface);
+      padding: 10px 16px; border-radius: var(--radius-sm); z-index: 200;
+    }
+    .skip:focus { left: 16px; top: 16px; }
+
+    .container {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-gutter-desktop);
+    }
+    @media (max-width: 833px) { .container { padding-inline: var(--container-gutter-tablet); } }
+    @media (max-width: 640px) { .container { padding-inline: var(--container-gutter-phone); } }
+
+    .section { padding-block: var(--section-y-desktop); border-top: 1px solid var(--border); }
+    .section-soft { background: var(--surface); }
+    .section-dark { background: var(--bg-dark); color: var(--on-dark); border-top: 0; }
+    @media (max-width: 833px) { .section { padding-block: var(--section-y-tablet); } }
+    @media (max-width: 640px) { .section { padding-block: var(--section-y-phone); } }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: var(--space-4);
+    }
+    .section-dark .eyebrow { color: var(--on-dark-muted); }
+    .section-title { font-size: clamp(32px, 4.4vw, var(--text-2xl)); line-height: 1.08; letter-spacing: -0.02em; max-width: 24ch; }
+    .lead { font-size: var(--text-lg); line-height: 1.45; color: var(--muted); max-width: 62ch; }
+    .section-dark .lead { color: var(--on-dark-muted); }
+    .section-head { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-12); }
+    .section-head .lead { margin-top: var(--space-1); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 44px; padding: 11px 22px;
+      border: 1px solid transparent; border-radius: var(--radius-pill);
+      font-size: var(--text-sm); font-weight: 500; line-height: 1.2;
+      transition: background var(--motion-fast) var(--ease-standard),
+                  border-color var(--motion-fast) var(--ease-standard),
+                  color var(--motion-fast) var(--ease-standard),
+                  transform var(--motion-fast) var(--ease-standard);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-active); border-color: var(--accent-active); }
+    .btn-primary:active { background: color-mix(in oklab, var(--accent-active) 86%, var(--bg-dark)); border-color: color-mix(in oklab, var(--accent-active) 86%, var(--bg-dark)); }
+    .btn-line { background: transparent; color: var(--fg); border-color: var(--border); }
+    .btn-line:hover { background: var(--fg-soft); border-color: var(--meta); }
+    .btn-line-dark { background: transparent; color: var(--on-dark); border-color: var(--border-dark); }
+    .btn-line-dark:hover { background: color-mix(in oklab, var(--surface) 8%, transparent); border-color: var(--on-dark); }
+    .btn-ghost-dark { background: transparent; color: var(--on-dark-muted); border-color: transparent; }
+    .btn-ghost-dark:hover { color: var(--on-dark); background: color-mix(in oklab, var(--surface) 7%, transparent); }
+
+    .arrow { width: 15px; height: 15px; flex: none; }
+
+    .utility {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; min-height: 44px; flex-wrap: wrap; }
+    .utility-contacts { display: flex; gap: 6px 14px; flex-wrap: wrap; }
+    .utility a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg-2); }
+    .utility a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+
+    .topnav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in oklab, var(--bg) 88%, transparent);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: 60px; }
+    .brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--fg); color: var(--surface);
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.02em;
+    }
+    .topnav nav { display: flex; gap: clamp(14px, 2vw, 26px); }
+    .topnav nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); color: var(--muted); padding-inline: 2px; transition: color var(--motion-fast) var(--ease-standard); }
+    .topnav nav a:hover { color: var(--fg); }
+    .nav-cta { font-size: var(--text-sm); font-weight: 500; color: var(--fg); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+    .nav-lang { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--meta); display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border-bottom: 1px solid transparent; }
+    .nav-lang:hover { color: var(--fg); border-bottom-color: currentColor; }
+    .nav-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 960px) { .topnav nav a[href="#stack"], .topnav nav a[href="#publicacoes"] { display: none; } }
+    @media (max-width: 760px) { .topnav nav { display: none; } .utility-inner { justify-content: center; text-align: center; } }
+
+    .hero {
+      background: var(--bg-dark); color: var(--on-dark);
+      padding-block: clamp(64px, 9vw, 112px) 0;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr); gap: clamp(32px, 6vw, 72px); align-items: end; }
+    .hero h1 { font-size: clamp(52px, 9vw, var(--text-4xl)); line-height: 0.98; letter-spacing: -0.04em; margin-bottom: 18px; }
+    .hero-statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.8vw, var(--text-xl)); line-height: 1.22; letter-spacing: -0.015em; color: var(--on-dark); max-width: 34ch; margin-bottom: var(--space-4); }
+    .hero .lead { color: var(--on-dark-muted); max-width: 50ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+
+    .ficha {
+      width: 100%; max-width: 356px; justify-self: end;
+      background: var(--surface); color: var(--fg);
+      border-radius: var(--radius-lg); padding: 26px;
+      box-shadow: var(--elev-raised);
+    }
+    .ficha-top { display: flex; align-items: center; gap: var(--space-4); }
+    .ficha-photo { width: 64px; height: 64px; flex: none; border-radius: 16px; object-fit: cover; object-position: center 22%; border: 1px solid var(--border); }
+    .portrait { margin: 0 0 var(--space-5); max-width: 320px; }
+    .portrait img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); display: block; }
+    .monogram {
+      width: 64px; height: 64px; flex: none; border-radius: 16px;
+      background: var(--fg); color: var(--surface);
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: -0.02em;
+    }
+    .ficha h2 { font-size: 19px; line-height: 1.2; }
+    .ficha .role { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .ficha-rows { margin-top: var(--space-5); border-top: 1px solid var(--border); }
+    .ficha-row { display: flex; justify-content: space-between; gap: var(--space-4); padding: 9px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; line-height: 1.35; }
+    .ficha-row dt { color: var(--muted); flex: none; }
+    .ficha-row dd { margin: 0; text-align: right; color: var(--fg); }
+    .ficha-links { margin-top: var(--space-4); display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+    .ficha-links a { color: var(--fg-2); display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
+    .ficha-links a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+    .ficha-links svg { width: 12px; height: 12px; color: var(--meta); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: clamp(40px, 6vw, 64px);
+      border-top: 1px solid var(--border-dark);
+    }
+    .hero-stat { padding: 24px 0 32px; min-width: 0; }
+    .hero-stat + .hero-stat { border-left: 1px solid var(--border-dark); padding-left: clamp(16px, 2.4vw, 28px); }
+    .hero-stat strong { display: block; font-family: var(--font-display); font-size: clamp(23px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .hero-stat p { font-size: 13px; line-height: 1.4; color: var(--on-dark-muted); margin-top: 9px; max-width: 26ch; }
+    @media (max-width: 833px) { .hero-grid { grid-template-columns: 1fr; } .ficha { justify-self: start; max-width: 420px; } }
+    @media (max-width: 720px) {
+      .hero-stats { grid-template-columns: 1fr; }
+      .hero-stat { border-bottom: 1px solid var(--border-dark); padding: 18px 0; }
+      .hero-stat + .hero-stat { border-left: 0; padding-left: 0; }
+      .hero-stat:last-child { border-bottom: 0; }
+    }
+    .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 80px); }
+    .prose p { font-size: var(--text-base); line-height: 1.6; color: var(--fg-2); max-width: 68ch; }
+    .prose p + p { margin-top: var(--space-5); }
+    .facts { margin-top: var(--space-8); border-top: 1px solid var(--border); }
+    .fact { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); padding: 12px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; }
+    .fact span:first-child { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 2px; }
+    @media (max-width: 833px) { .split { grid-template-columns: 1fr; } }
+
+    .tl-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-8); }
+    .seg { display: inline-flex; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); }
+    .seg button {
+      min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill);
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+      transition: background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+    }
+    .seg button:hover { color: var(--fg); background: var(--fg-soft); }
+    .seg button[aria-pressed="true"] { background: var(--fg); color: var(--surface); box-shadow: none; }
+    .filter-count { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+
+    .timeline { position: relative; --rail-x: 144px; }
+    .timeline::before { content: ""; position: absolute; left: var(--rail-x); top: 0; bottom: 0; width: 1px; background: var(--border); }
+    .tl-progress { position: absolute; left: calc(var(--rail-x) - 0.5px); top: 0; width: 2px; height: 100%; background: var(--fg); opacity: 0.28; transform-origin: top; z-index: 1; }
+    .tl-group { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+    .tl-group + .tl-group { margin-top: var(--space-8); }
+    .tl-yearcol { position: relative; }
+    .tl-year { position: sticky; top: 92px; font-size: clamp(36px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.03em; }
+    .tl-year span { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .tl-items { position: relative; padding-left: 32px; }
+    .tl-item { position: relative; border-bottom: 1px solid var(--border); }
+    .tl-item:first-child { border-top: 1px solid var(--border); }
+    .tl-dot {
+      position: absolute; left: -36.5px; top: 31px; z-index: 2;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--meta);
+      transition: background var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+    }
+    .tl-item.open .tl-dot { background: var(--fg); border-color: var(--fg); }
+    .tl-head {
+      display: grid; grid-template-columns: 112px minmax(0, 1fr) 22px; gap: 18px; align-items: start;
+      width: 100%; padding: 22px 0; border: 0; background: none; color: inherit; text-align: left;
+    }
+    .tl-head:hover .tl-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .tl-when { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; color: var(--muted); padding-top: 5px; letter-spacing: 0.02em; }
+    .tl-titlewrap { min-width: 0; }
+    .tl-title { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    .tl-org { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .tl-kind {
+      display: inline-flex; margin-top: 9px; padding: 2px 8px;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+    }
+    .tl-chev { width: 20px; height: 20px; margin-top: 2px; color: var(--meta); transition: transform 0.3s var(--ease-standard); }
+    .tl-item.open .tl-chev { transform: rotate(180deg); }
+    .tl-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease-standard); }
+    .tl-item.open .tl-body { grid-template-rows: 1fr; }
+    .tl-inner { overflow: hidden; min-height: 0; opacity: 0; transition: opacity 0.25s var(--ease-standard); }
+    .tl-item.open .tl-inner { opacity: 1; }
+    .tl-content { padding: 0 0 26px 130px; max-width: 74ch; font-size: 15px; line-height: 1.6; color: var(--fg-2); }
+    .tl-content p { color: var(--fg-2); }
+    .tl-points { margin: 12px 0 0; padding-left: 18px; color: var(--fg-2); }
+    .tl-points li { margin: 6px 0; }
+    .tl-points li::marker { color: var(--meta); }
+    .tl-content .meta-line { margin-top: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.03em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill);
+      font-size: 12px; line-height: 1.35; color: var(--muted);
+    }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    @media (max-width: 833px) {
+      .timeline { --rail-x: 7px; }
+      .tl-group { grid-template-columns: 1fr; gap: 14px; }
+      .tl-year { position: static; font-size: 36px; }
+      .tl-yearcol { display: flex; align-items: baseline; gap: 12px; }
+      .tl-year span { margin-top: 0; }
+      .tl-items { padding-left: 28px; }
+      .tl-dot { left: -25.5px; top: 33px; }
+      .tl-head { grid-template-columns: minmax(0, 1fr) 22px; gap: 12px; }
+      .tl-when { grid-column: 1; grid-row: 1; padding-top: 0; }
+      .tl-titlewrap { grid-column: 1; grid-row: 2; }
+      .tl-chev { grid-column: 2; grid-row: 1 / span 2; }
+      .tl-content { padding-left: 0; }
+    }
+
+    .section-dark .tag { border-color: var(--border-dark); color: var(--on-dark-muted); }
+    .link-light { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-dark); text-decoration: underline; text-decoration-color: var(--border-dark); text-underline-offset: 4px; font-size: 14px; font-weight: 500; }
+    .link-light:hover { text-decoration-thickness: 2px; }
+    .link-quiet { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; font-weight: 500; }
+    .link-quiet:hover { text-decoration-thickness: 2px; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+    .project-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--surface-dark); border: 1px solid var(--border-dark); border-radius: var(--radius-lg);
+      transition: transform var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard);
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--surface) 30%, transparent); }
+    .project-cover {
+      display: flex; flex-direction: column; gap: 0; padding: 0;
+      background: color-mix(in oklab, var(--surface) 3%, var(--bg-dark));
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .project-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; border-bottom: 1px solid var(--border-dark); background: var(--bg-dark); }
+    .cover-row { display: flex; align-items: center; gap: 16px; padding: 18px 20px 20px; }
+    .cover-row > div { min-width: 0; }
+    .cover-row .mark { width: 46px; height: 46px; border-radius: 12px; flex: none; }
+    .cover-row .project-word { font-size: clamp(22px, 2.4vw, 30px); margin-top: 4px; }
+    .project-cover .mark { width: 52px; height: 52px; border-radius: 13px; }
+    .project-word { font-size: clamp(30px, 3.2vw, 42px); line-height: 1; letter-spacing: -0.02em; margin-top: 16px; }
+    .cover-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--on-dark-muted); }
+    .project-body { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 24px 24px 28px; }
+    .project-body > p { font-size: 15px; line-height: 1.55; color: var(--on-dark-muted); }
+    .project-body .role strong { color: var(--on-dark); font-weight: 600; }
+    .project-body .tags { margin-top: auto; padding-top: 6px; }
+    .project-links { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 833px) { .project-grid { grid-template-columns: 1fr; } }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+    @media (max-width: 960px) { .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .cards-3 { grid-template-columns: 1fr; } }
+    .dev-card {
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 26px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+      background: var(--surface);
+      transition: transform var(--motion-base) var(--ease-standard), background var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+    }
+    .dev-card:hover { transform: translateY(-2px); background: var(--bg); box-shadow: var(--elev-raised); }
+    .dev-card h3 { font-size: 21px; }
+    .dev-card p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .dev-status { align-self: flex-start; padding: 3px 9px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+    .dev-card .tags { margin-top: auto; padding-top: 6px; }
+    @media (max-width: 833px) { .dev-card { min-height: 0; } }
+
+    .stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 72px); }
+    .stack-col > h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-5); }
+    .tag-group + .tag-group { margin-top: 18px; }
+    .tag-group h4 { font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0; margin-bottom: 8px; color: var(--fg-2); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-cloud .tag { font-size: 13px; padding: 5px 11px; color: var(--fg-2); background: var(--surface); }
+    .practices { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border); display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+    .practices h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .practices .tag-cloud .tag { background: transparent; }
+    @media (max-width: 833px) { .stack-grid { grid-template-columns: 1fr; } .practices { grid-template-columns: 1fr; gap: 12px; } }
+
+    .cred-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+    @media (max-width: 960px) { .cred-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .cred-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 430px) { .cred-grid { grid-template-columns: 1fr; } }
+    .cred-card {
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 216px; padding: 22px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      transition: transform var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+    }
+    .cred-card:hover { transform: translateY(-3px); border-color: var(--meta); box-shadow: var(--elev-raised); }
+    .cred-issuer { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    .cred-card h3 { font-size: 18px; line-height: 1.25; margin-top: 6px; }
+    .cred-meta { font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .cred-link { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--fg); }
+    .cred-card:hover .cred-link { text-decoration: underline; text-underline-offset: 3px; }
+    .cred-note { margin-top: var(--space-5); font-size: 13px; color: var(--muted); }
+    .cred-note a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
+
+    .profile-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-12); padding-top: var(--space-12); border-top: 1px solid var(--border); }
+    .profile-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      min-height: 138px; padding: 18px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);
+      transition: transform var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard);
+    }
+    .profile-card:hover { transform: translateY(-2px); border-color: var(--meta); }
+    .profile-name { font-size: 15px; font-weight: 600; }
+    .profile-handle { margin-top: 3px; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; color: var(--muted); word-break: break-word; }
+    .profile-arrow { color: var(--meta); width: 15px; height: 15px; }
+    .profile-card:hover .profile-name { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 833px) { .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .profile-grid { grid-template-columns: 1fr; } }
+
+    .pub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .pub-card {
+      display: flex; flex-direction: column; gap: 12px;
+      min-height: 244px; padding: 26px;
+      background: var(--surface); border: 1px solid transparent; border-radius: var(--radius-lg);
+      transition: transform var(--motion-base) var(--ease-standard), background var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
+    }
+    .pub-card:hover { transform: translateY(-2px); background: var(--bg); border-color: var(--border); box-shadow: var(--elev-raised); }
+    .pub-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+    .pub-card h3 { font-size: 20px; line-height: 1.25; }
+    .pub-card p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .pub-link { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--fg); }
+    .pub-card:hover .pub-link { text-decoration: underline; text-underline-offset: 3px; }
+    .pub-card--feature { grid-column: 1 / -1; min-height: 0; padding: 34px; background: var(--fg); color: var(--surface); border-color: transparent; }
+    .pub-card--feature .pub-top { color: var(--on-dark-muted); }
+    .pub-card--feature h3 { font-size: clamp(24px, 3vw, 32px); max-width: 28ch; }
+    .pub-card--feature p { color: var(--on-dark-muted); max-width: 72ch; }
+    .pub-card--feature .pub-link { color: var(--on-dark); }
+    .pub-card--feature:hover { transform: none; background: color-mix(in oklab, var(--fg) 92%, var(--surface)); border-color: transparent; box-shadow: none; }
+    .pub-card--feature:hover .pub-link { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 833px) { .pub-grid { grid-template-columns: 1fr; } }
+
+    .contact { background: var(--bg-dark); color: var(--on-dark); padding-block: clamp(72px, 9vw, 120px); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(32px, 6vw, 72px); align-items: end; }
+    .contact h2 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; max-width: 16ch; }
+    .contact .lead { color: var(--on-dark-muted); margin-top: var(--space-5); max-width: 44ch; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+    .contact-list { border-top: 1px solid var(--border-dark); }
+    .contact-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border-dark); font-size: 14px; }
+    .contact-row > span:first-child { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted); padding-top: 3px; }
+    .contact-row a { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 833px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .pagefoot { background: var(--bg-dark); color: var(--on-dark-muted); border-top: 1px solid var(--border-dark); padding-block: var(--space-8); font-size: 12px; }
+    .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .pagefoot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .pagefoot nav a, .pagefoot .footer-contacts a { display: inline-flex; align-items: center; min-height: 44px; }
+    .pagefoot a { color: var(--on-dark-muted); }
+    .pagefoot a:hover { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .footer-contacts { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <noscript><style>.tl-body { grid-template-rows: 1fr !important; } .tl-inner { opacity: 1 !important; } .tl-chev { display: none; } .tl-toolbar { display: none; }</style></noscript>
+  <a class="skip" href="#conteudo">Skip to content</a>
+
+  <div class="utility" data-od-id="utility-bar">
+    <div class="container utility-inner">
+      <span>Juazeiro do Norte, Ceará, Brazil · 100% remote</span>
+      <div class="utility-contacts">
+        <a href="mailto:sjoely131@gmail.com">sjoely131@gmail.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+5588981522648">+55 (88) 98152-2648</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a class="brand" href="#top" aria-label="Joely Silva, home">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        Joely Silva
+      </a>
+      <nav aria-label="Portfolio sections">
+        <a href="#sobre">About</a>
+        <a href="#trajetoria">Timeline</a>
+        <a href="#projetos">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#publicacoes">Publications</a>
+      </nav>
+      <a class="nav-lang" href="./" hreflang="pt-BR" lang="pt-BR" title="Portuguese version">PT</a>
+      <a class="nav-cta" href="#contato">Contact
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="top" data-od-id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Portfolio · 2026</p>
+            <h1>Joely Silva</h1>
+            <p class="hero-statement">Generative AI architect and full stack developer. I build agents in production, RAG at scale and the foundation that gets the whole team using AI.</p>
+            <p class="lead">4 years and 7 months of experience. At Sensedia I took contract generation from 3 hours to 5 minutes, cut a RAG flow from 1M+ tokens per query to 5 minutes and built the foundation that connects the team to OpenCode.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="mailto:sjoely131@gmail.com">Get in touch
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+              </a>
+              <a class="btn btn-line-dark" href="#projetos">See projects</a>
+              <a class="btn btn-ghost-dark" href="curriculo-joely-silva.html">Résumé</a>
+            </div>
+          </div>
+          <aside class="ficha" aria-label="Resumo de contato e atuação">
+            <div class="ficha-top">
+              <img class="ficha-photo" src="assets/profile.jpg" width="900" height="900" alt="Joely Silva's profile photo" />
+              <div>
+                <h2>Joely Silva</h2>
+                <p class="role">Generative AI architect and full stack developer</p>
+              </div>
+            </div>
+            <dl class="ficha-rows">
+              <div class="ficha-row"><dt>Base</dt><dd>Juazeiro do Norte, Ceará</dd></div>
+              <div class="ficha-row"><dt>Model</dt><dd>100% remote</dd></div>
+              <div class="ficha-row"><dt>Now</dt><dd>Sensedia · AI team</dd></div>
+              <div class="ficha-row"><dt>Focus</dt><dd>Agents, RAG, OpenCode</dd></div>
+            </dl>
+            <div class="ficha-links">
+              <a href="mailto:sjoely131@gmail.com">sjoely131@gmail.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+              <a href="tel:+5588981522648">+55 (88) 98152-2648
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+        <div class="hero-stats" aria-label="Career numbers">
+          <div class="hero-stat">
+            <strong class="num">3h → 5min</strong>
+            <p>to generate contracts, with a multiagent flow in LangGraph.</p>
+          </div>
+          <div class="hero-stat">
+            <strong class="num">1M+ → 5min</strong>
+            <p>of RAG per query, retrieving by domain.</p>
+          </div>
+          <div class="hero-stat">
+            <strong class="num">10 bi</strong>
+            <p>tokens per day on the internal platform I helped build.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre" data-od-id="sobre">
+      <div class="container split">
+        <div>
+          <figure class="portrait">
+            <img src="assets/profile.jpg" width="900" height="900" alt="Portrait of Joely Silva" />
+          </figure>
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">From support desk to agents in production.</h2>
+          <div class="facts">
+            <div class="fact"><span>Now</span><span>Sensedia, AI team. Agents, OpenCode and the AI foundation.</span></div>
+            <div class="fact"><span>Marcos</span><span>Contracts in 5min, RAG from 1M+ tokens down to 5min and 10bn tokens per day.</span></div>
+            <div class="fact"><span>Base</span><span>Authentication for agents, editor conventions and OpenCode.</span></div>
+            <div class="fact"><span>Prova</span><span>2 products in production, 5 highlighted certifications and 5 articles.</span></div>
+          </div>
+        </div>
+        <div class="prose">
+          <p>I am a generative AI architect and full stack developer from Juazeiro do Norte, Ceará, working fully remote.</p>
+          <p>I started in support and data, moved through backend and ended up in AI. The order matters: I learned to operate systems that already exist before designing new ones. Today I build multiagent flows in LangGraph, domain segmented RAG with ChromaDB and the foundation that gets the team using AI, from agent authentication to OpenCode conventions.</p>
+          <p>I like to carry the solution to the end: understand the process, build, test, measure and monitor. I also teach what I do: I ran OpenCode dojos, gathered more than 200 people in one online session and publish articles on agents, RAG and prompting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="trajetoria" data-od-id="trajetoria">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2 class="section-title">Work and projects on the same thread.</h2>
+          <p class="lead">From 2022 to today, jobs and projects side by side. Click a milestone to open the details, the result and the stack.</p>
+        </div>
+
+        <div class="tl-toolbar">
+          <div class="seg" role="group" aria-label="Filtrar a trajetória">
+            <button type="button" data-filter="all" aria-pressed="true">Tudo</button>
+            <button type="button" data-filter="work" aria-pressed="false">Work</button>
+            <button type="button" data-filter="project" aria-pressed="false">Projects</button>
+          </div>
+          <p class="filter-count" id="filter-count" role="status" aria-live="polite">12 milestones · 6 jobs · 6 projects</p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <span class="tl-progress" id="tl-progress" aria-hidden="true"></span>
+
+          <section class="tl-group" data-group aria-labelledby="ano-2026">
+            <div class="tl-yearcol">
+              <h3 class="tl-year" id="ano-2026">2026<span>Today</span></h3>
+            </div>
+            <div class="tl-items">
+              <article class="tl-item open" data-kind="work" data-id="sensedia-ia">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="true" aria-controls="tl-sensedia-ia">
+                    <span class="tl-when">Mar 2026<br>atual</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">AI Developer</span>
+                      <span class="tl-org">Sensedia · agents in production, OpenCode and the AI foundation</span>
+                      <span class="tl-kind">Work</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-sensedia-ia">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>I architected agents that run in production today and built the foundation that gets the whole team using AI. I also work on the AI Gateway with large clients in retail, health, energy and technology.</p>
+                        <ul class="tl-points">
+                          <li>I architected multiagent flows in LangGraph with isolated context per node. Contract generation dropped from about 3 hours to 5 minutes.</li>
+                          <li>I redesigned the triage RAG: from more than 1 million tokens per query to 5 minutes, retrieving by domain with metadata and ChromaDB.</li>
+                          <li>I built the authentication layer that lets agents reach internal tools with OAuth and least privilege, without ever seeing the token.</li>
+                          <li>I also built the conventions API and the plugin that connect the editor to the model and the MCP servers, plus the token broker through Keycloak.</li>
+                          <li>I am the internal reference for OpenCode: onboarding, OCI credentials, plugin, support metrics MCP and dojos. The CDE case had 100% success.</li>
+                          <li>I designed the Service Desk agent for Open Finance regulatory monitoring, with Zendesk classification and suggested replies.</li>
+                          <li>I implemented LLMOps: prompt versioning, response evaluation, deterministic fallback and cost and latency control.</li>
+                        </ul>
+                        <div class="tl-tags tags">
+                          <span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">ChromaDB</span><span class="tag">MCP</span><span class="tag">OpenCode</span><span class="tag">Keycloak</span><span class="tag">FastAPI</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="project" data-id="fado">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-fado">
+                    <span class="tl-when">Nov 2026</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Fado</span>
+                      <span class="tl-org">Choice driven game with an AI character</span>
+                      <span class="tl-kind">Projeto</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-fado">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>You are Fate. An AI character decides by morality, and every choice changes what it understands as right.</p>
+                        <p class="meta-line">Concept in progress.</p>
+                        <div class="tl-tags tags"><span class="tag">Jogo</span><span class="tag">IA</span><span class="tag">Narrative</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="tl-item" data-kind="project" data-id="trama">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-trama">
+                    <span class="tl-when">Sep 2026<br>atual</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Trama</span>
+                      <span class="tl-org">Narrative intelligence in production</span>
+                      <span class="tl-kind">Projeto</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-trama">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>The author writes chapter by chapter. The AI reads each one, builds the living graph of the work and warns when something contradicts what was already established.</p>
+                        <ul class="tl-points">
+                          <li>It does not write in the author's place. It remembers for them.</li>
+                          <li>My part: the whole product, FastAPI API, PostgreSQL with pgvector, LangGraph pipeline and a React/TypeScript app.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">LangGraph</span><span class="tag">React</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="project" data-id="listcompry">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-listcompry">
+                    <span class="tl-when">Sep 2026<br>atual</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">ListCompry</span>
+                      <span class="tl-org">Smart shopping list in production</span>
+                      <span class="tl-kind">Projeto</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-listcompry">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>Plans the grocery run with a budget, reads the Brazilian e-receipt QR code and checks, in reais, what stayed in the plan and what did not.</p>
+                        <ul class="tl-points">
+                          <li>My part: Node/Fastify API with Prisma and PostgreSQL, React dashboard, Flutter app and the AI layer in LangChain.</li>
+                          <li>The AI uses read only function calling and never changes user data.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">Node.js</span><span class="tag">Fastify</span><span class="tag">Prisma</span><span class="tag">Flutter</span><span class="tag">LangChain</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="project" data-id="extrator">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-extrator">
+                    <span class="tl-when">Aug 2026<br>atual</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Pattern Extractor</span>
+                      <span class="tl-org">Books into structured summaries</span>
+                      <span class="tl-kind">Projeto</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-extrator">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>Pipeline that turns books into structured summaries with an LLM, using map-reduce for long texts.</p>
+                        <ul class="tl-points">
+                          <li>Idempotent cache so the same passage is never paid for twice.</li>
+                          <li>Output organised by patterns, ready to query.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Pipeline</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="project" data-id="cacd">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-cacd">
+                    <span class="tl-when">2026</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">CACD Forecast AI</span>
+                      <span class="tl-org">Research with temporal backtesting</span>
+                      <span class="tl-kind">Projeto</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-cacd">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>Forecast model for the first stage of CACD, evaluated with temporal backtesting so it never looks at the future.</p>
+                        <ul class="tl-points">
+                          <li>5,863 records in the evaluation set.</li>
+                          <li>96.4% agreement on the first stage and Precision@K of 0.82 (Markov) and 0.90 with TF-IDF.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Research</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tl-group" data-group aria-labelledby="ano-2025">
+            <div class="tl-yearcol">
+              <h3 class="tl-year" id="ano-2025">2025<span>FormulaLab</span></h3>
+            </div>
+            <div class="tl-items">
+              <article class="tl-item" data-kind="project" data-id="formulalab">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-formulalab">
+                    <span class="tl-when">2025</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">FormulaLab</span>
+                      <span class="tl-org">Data analysis with AI · 101 commits</span>
+                      <span class="tl-kind">Projeto</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-formulalab">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>I built from scratch a data analysis platform with AI in React/TS, n8n and Gemini.</p>
+                        <ul class="tl-points">
+                          <li>Model routing by complexity and cost, choosing the right model for each task.</li>
+                          <li>101 commits, from the data flow to the interface.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">n8n</span><span class="tag">Gemini</span><span class="tag">IA</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tl-group" data-group aria-labelledby="ano-2024">
+            <div class="tl-yearcol">
+              <h3 class="tl-year" id="ano-2024">2024<span>Sensedia · Ubots</span></h3>
+            </div>
+            <div class="tl-items">
+              <article class="tl-item" data-kind="work" data-id="sensedia-dev">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-sensedia-dev">
+                    <span class="tl-when">Nov 2024<br>Mar 2026</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Software Developer</span>
+                      <span class="tl-org">Sensedia · Essilor squad</span>
+                      <span class="tl-kind">Work</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-sensedia-dev">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>REST APIs and microservices in the squad serving EssilorLuxottica on the Essilor Conecta project, from optical orders to delivery.</p>
+                        <ul class="tl-points">
+                          <li>About 100 Jira cards across order traceability, order management, analytics, security and Dev Portal.</li>
+                          <li>Opticlick integration, Adapter and Configuration APIs, OG labs and the Centro Visão and Optisoul channels.</li>
+                          <li>Gateway log pipeline on AWS for less than US$ 100 per year.</li>
+                          <li>Java 17+, Spring Boot, Docker, Kubernetes, CI/CD and observability.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Dev Portal</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="work" data-id="ubots-backend">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-ubots-backend">
+                    <span class="tl-when">Apr 2024<br>Nov 2024</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Backend Developer</span>
+                      <span class="tl-org">Ubots</span>
+                      <span class="tl-kind">Work</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-ubots-backend">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>Backend in Java/Spring, with React and Angular on the front end. I also worked on the migration from relational to analytical database driven by volume.</p>
+                        <ul class="tl-points">
+                          <li>With one intern, I led the build of the Meta template create, edit and delete flow integrated into the platform.</li>
+                          <li>Before, every registration was a support ticket with one dedicated person. The flow freed that person for other tickets and reduced the team's load.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">React</span><span class="tag">Angular</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tl-group" data-group aria-labelledby="ano-2022">
+            <div class="tl-yearcol">
+              <h3 class="tl-year" id="ano-2022">2022<span>to 2023 · Ubots · NexTI</span></h3>
+            </div>
+            <div class="tl-items">
+              <article class="tl-item" data-kind="work" data-id="ubots-assistente">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-ubots-assistente">
+                    <span class="tl-when">May 2023<br>Apr 2024</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Development Assistant</span>
+                      <span class="tl-org">Ubots</span>
+                      <span class="tl-kind">Work</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-ubots-assistente">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>I took part in migrating the WhatsApp Cloud API broker to the native backend.</p>
+                        <ul class="tl-points">
+                          <li>Design with C4, Adapter pattern and queues.</li>
+                        </ul>
+                        <div class="tl-tags tags"><span class="tag">Java</span><span class="tag">C4</span><span class="tag">Adapter</span><span class="tag">Filas</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="work" data-id="ubots-suporte">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-ubots-suporte">
+                    <span class="tl-when">Nov 2022<br>May 2023</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Support Intern</span>
+                      <span class="tl-org">Ubots</span>
+                      <span class="tl-kind">Work</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-ubots-suporte">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>JavaScript integrations with Google Scripts and Zendesk, supporting the support team.</p>
+                        <div class="tl-tags tags"><span class="tag">JavaScript</span><span class="tag">Google Scripts</span><span class="tag">Zendesk</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tl-item" data-kind="work" data-id="nexti">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div class="tl-card">
+                  <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-nexti">
+                    <span class="tl-when">Apr 2022<br>Nov 2022</span>
+                    <span class="tl-titlewrap">
+                      <span class="tl-title">Intern</span>
+                      <span class="tl-org">NexTI</span>
+                      <span class="tl-kind">Work</span>
+                    </span>
+                    <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div class="tl-body" id="tl-nexti">
+                    <div class="tl-inner">
+                      <div class="tl-content">
+                        <p>Backend in Python and PostgreSQL, with environments in Docker.</p>
+                        <div class="tl-tags tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="section section-dark" id="projetos" data-od-id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Projects in production</p>
+          <h2 class="section-title">Two products live, built end to end.</h2>
+          <p class="lead">Product, API, data, AI and interface. In both cases the AI suggests and explains; it does not decide for the user.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-od-id="projeto-trama">
+            <div class="project-cover">
+              <img class="project-shot" src="assets/trama-cover.jpg" width="1265" height="720" alt="Tela inicial da Trama, com o título Sua história, mapeada." />
+              <div class="cover-row">
+                <img class="mark" src="assets/trama-favicon.svg" width="52" height="52" alt="Símbolo da Trama, um fio vermelho que se abre em nós" />
+                <div>
+                  <h3 class="project-word">Trama</h3>
+                  <p class="cover-meta"><span>Narrative intelligence</span><span class="num">trama.ponderis.com.br</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <p>I built Trama from scratch, a narrative intelligence platform in production. The author writes chapter by chapter; the AI reads each one, builds the living graph of the work (characters, places, objects, events) and flags when something contradicts what was already established. It does not write for you: it remembers for you.</p>
+              <p class="role"><strong>My part:</strong> the whole product, FastAPI API, PostgreSQL with pgvector, LangGraph pipeline for extraction and consistency checks, incremental analysis per chapter and a React/TypeScript app. 121 commits.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">pgvector</span><span class="tag">LangGraph</span><span class="tag">React</span><span class="tag">Celery</span><span class="tag">OCI</span></div>
+              <div class="project-links">
+                <a class="link-light" href="https://trama.ponderis.com.br" target="_blank" rel="noopener">Open live site
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-od-id="projeto-listcompry">
+            <div class="project-cover">
+              <img class="project-shot" src="assets/listcompry-cover.jpg" width="1905" height="855" alt="Tela inicial do ListCompry, com a chamada Sua feira, mais inteligente do começo ao fim e o app ao lado" />
+              <div class="cover-row">
+                <img class="mark" src="assets/listcompry-favicon.svg" width="52" height="52" alt="Ícone do ListCompry, um carrinho de compras com produtos" />
+                <div>
+                  <h3 class="project-word">ListCompry</h3>
+                  <p class="cover-meta"><span>Smart grocery</span><span class="num">listcompry.ponderis.com.br</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <p>I built ListCompry, a smart shopping list in production. It plans the grocery run with a budget, reads the Brazilian e-receipt QR code and checks, in reais, what stayed in the plan and what did not.</p>
+              <p class="role"><strong>My part:</strong> Node/Fastify API with Prisma and PostgreSQL, React dashboard, Flutter app and the AI layer in LangChain with read only function calling.</p>
+              <div class="tags"><span class="tag">Node.js</span><span class="tag">Fastify</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Flutter</span><span class="tag">LangChain</span></div>
+              <div class="project-links">
+                <a class="link-light" href="https://listcompry.ponderis.com.br" target="_blank" rel="noopener">Open live site
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="desenvolvimento" data-od-id="desenvolvimento">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Projects in progress</p>
+          <h2 class="section-title">Ideas that already became scope, research or code.</h2>
+          <p class="lead">From experiment to product: what is running, what is under research and what is still a concept.</p>
+        </div>
+        <div class="cards-3">
+          <article class="dev-card reveal" data-od-id="dev-formulalab">
+            <span class="dev-status">2025 · 101 commits</span>
+            <h3>FormulaLab</h3>
+            <p>Data analysis platform with AI in React/TS, n8n and Gemini, with model routing by complexity and cost.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">n8n</span><span class="tag">Gemini</span></div>
+          </article>
+          <article class="dev-card reveal" data-od-id="dev-extrator">
+            <span class="dev-status">Pipeline in use</span>
+            <h3>Pattern Extractor</h3>
+            <p>Books become structured summaries with map-reduce and idempotent cache, so the same passage is never paid for twice.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Cache</span></div>
+          </article>
+          <article class="dev-card reveal" data-od-id="dev-concursos">
+            <span class="dev-status">Spec v0.1</span>
+            <h3>Exams</h3>
+            <p>A public exam notice becomes games, mock tests and a teacher dashboard. B2B product for prep schools, with a v0.1 spec and defined unit economics.</p>
+            <div class="tags"><span class="tag">Produto</span><span class="tag">B2B</span><span class="tag">Education</span></div>
+          </article>
+          <article class="dev-card reveal" data-od-id="dev-unicornio">
+            <span class="dev-status">Research</span>
+            <h3>Unicorn Project</h3>
+            <p>Radar of pain points and AI adoption by sector. 8 sectors, 2,103 signals and 35 qualified ideas to judge what is worth building.</p>
+            <div class="tags"><span class="tag">Research</span><span class="tag">IA</span><span class="tag">Produto</span></div>
+          </article>
+          <article class="dev-card reveal" data-od-id="dev-fado">
+            <span class="dev-status">Concept</span>
+            <h3>Fado</h3>
+            <p>You are Fate. An AI character decides by morality, and every choice changes what it understands as right.</p>
+            <div class="tags"><span class="tag">Jogo</span><span class="tag">Narrative</span><span class="tag">IA</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="stack" data-od-id="stack">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Stack</p>
+          <h2 class="section-title">What I use, split by context.</h2>
+          <p class="lead">The work stack is the one that already went through production. The personal one is where I test what comes next.</p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3>At work · Sensedia</h3>
+            <div class="tag-group">
+              <h4>Languages and frameworks</h4>
+              <div class="tag-cloud"><span class="tag">Python (FastAPI)</span><span class="tag">Java 17+ (Spring Boot)</span><span class="tag">TypeScript</span><span class="tag">Node/Fastify</span><span class="tag">React</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>Dados</h4>
+              <div class="tag-cloud"><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">MongoDB</span><span class="tag">BigQuery</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>IA</h4>
+              <div class="tag-cloud"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">MCP</span><span class="tag">RAG</span><span class="tag">ChromaDB</span><span class="tag">pgvector</span><span class="tag">OpenCode</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>Infra and operations</h4>
+              <div class="tag-cloud"><span class="tag">AWS</span><span class="tag">OCI</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">CI/CD</span><span class="tag">Vault</span><span class="tag">Keycloak</span><span class="tag">Observability</span></div>
+            </div>
+          </div>
+          <div class="stack-col">
+            <h3>In personal projects</h3>
+            <div class="tag-group">
+              <h4>Trama</h4>
+              <div class="tag-cloud"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Celery</span><span class="tag">Redis</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>ListCompry</h4>
+              <div class="tag-cloud"><span class="tag">Node/Fastify</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Flutter</span><span class="tag">LangChain</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>CACD Forecast AI</h4>
+              <div class="tag-cloud"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>Pattern Extractor</h4>
+              <div class="tag-cloud"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Idempotent cache</span></div>
+            </div>
+            <div class="tag-group">
+              <h4>FormulaLab</h4>
+              <div class="tag-cloud"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">n8n</span><span class="tag">Gemini</span><span class="tag">Model routing</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="practices">
+          <h3>Practices</h3>
+          <div class="tag-cloud"><span class="tag">SOLID</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span><span class="tag">C4</span><span class="tag">ADR</span><span class="tag">TDD</span><span class="tag">Code review</span><span class="tag">Spec driven development</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" id="certificacoes" data-od-id="certificacoes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Certifications and badges</p>
+          <h2 class="section-title">Five highlighted credentials.</h2>
+          <p class="lead">Two from AWS and three from Oracle. Each card opens the official verification or the profile that gathers the credentials.</p>
+        </div>
+        <div class="cred-grid">
+          <a class="cred-card reveal" href="https://skillsprofile.skillbuilder.aws/user/joely-sensedia" target="_blank" rel="noopener" data-od-id="cert-aws-ai-practitioner">
+            <span class="cred-issuer"><span>AWS</span><span class="num">01</span></span>
+            <h3>Certified AI Practitioner</h3>
+            <p class="cred-meta">AIF-C01 · Oct 2026 · score 750</p>
+            <span class="cred-link">See AWS profile
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="cred-card reveal" href="https://www.credly.com/badges/ef9f18ad-d7ac-42f1-bd29-ec2479892f65/public_url" target="_blank" rel="noopener" data-od-id="cert-aws-simulearn">
+            <span class="cred-issuer"><span>AWS</span><span class="num">02</span></span>
+            <h3>SimuLearn · AI Practitioner</h3>
+            <p class="cred-meta">Training badge · Credly</p>
+            <span class="cred-link">See on Credly
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="cred-card reveal" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=F47762BD88630CD63CFF2AA95F0F039906A1E1872CDC266F071A800F24CCEB68" target="_blank" rel="noopener" data-od-id="cert-oracle-agentic-ai">
+            <span class="cred-issuer"><span>Oracle</span><span class="num">03</span></span>
+            <h3>Agentic AI Certified Foundations Associate</h3>
+            <p class="cred-meta">Oracle University · digital credential</p>
+            <span class="cred-link">Verify credential
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="cred-card reveal" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=70567DCB43963B732DB1014412EF1EE7AE3B12D609A55625CABDA542604041A3" target="_blank" rel="noopener" data-od-id="cert-oracle-oci-ai">
+            <span class="cred-issuer"><span>Oracle</span><span class="num">04</span></span>
+            <h3>OCI Certified AI Foundations Associate</h3>
+            <p class="cred-meta">Oracle Cloud Infrastructure · digital credential</p>
+            <span class="cred-link">Verify credential
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="cred-card reveal" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=60015395FC203641E4F6681EE9D36B25AF1770C827C2D2D992F8F5CB9B2D6111" target="_blank" rel="noopener" data-od-id="cert-oracle-ai-database">
+            <span class="cred-issuer"><span>Oracle</span><span class="num">05</span></span>
+            <h3>AI Database Certified Foundations Associate</h3>
+            <p class="cred-meta">Oracle Database · digital credential</p>
+            <span class="cred-link">Verify credential
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+        </div>
+        <p class="cred-note">Full profiles on <a href="https://www.credly.com/users/joely-silva.cdc50246" target="_blank" rel="noopener">Credly</a> e <a href="https://skillsprofile.skillbuilder.aws/user/joely-sensedia" target="_blank" rel="noopener">AWS Skill Builder</a>. Also in the <a href="curriculo-joely-silva.html">résumé</a>: Google Cloud Generative AI Leader (2026) and 5 generative AI badges.</p>
+
+        <div class="profile-grid" id="perfis" data-od-id="perfis">
+          <a class="profile-card" href="https://www.credly.com/users/joely-silva.cdc50246" target="_blank" rel="noopener">
+            <div><p class="profile-name">Credly</p><p class="profile-handle">joely-silva.cdc50246</p></div>
+            <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="profile-card" href="https://skillsprofile.skillbuilder.aws/user/joely-sensedia" target="_blank" rel="noopener">
+            <div><p class="profile-name">AWS Skill Builder</p><p class="profile-handle">joely-sensedia</p></div>
+            <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="profile-card" href="https://www.linkedin.com/in/joely-silva/" target="_blank" rel="noopener">
+            <div><p class="profile-name">LinkedIn</p><p class="profile-handle">in/joely-silva</p></div>
+            <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="profile-card" href="https://medium.com/@sjoely131" target="_blank" rel="noopener">
+            <div><p class="profile-name">Medium</p><p class="profile-handle">@sjoely131</p></div>
+            <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="publicacoes" data-od-id="publicacoes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Publications</p>
+          <h2 class="section-title">What I learned, written and published.</h2>
+          <p class="lead">Four commented summaries on LinkedIn and one article on Medium about agents, RAG and prompting.</p>
+        </div>
+        <div class="pub-grid">
+          <a class="pub-card pub-card--feature reveal" href="https://www.linkedin.com/pulse/resumo-comentado-multiagente-%C3%A9-arquitetura-plataforma-joely-silva-unvbe/" target="_blank" rel="noopener" data-od-id="pub-multiagente">
+            <span class="pub-top"><span>LinkedIn · featured</span><span>2026</span></span>
+            <h3>Commented summary: multiagent is architecture, the platform is what remains</h3>
+            <p>Two books on agents and platforms. One gives the pattern catalogue to split the problem; the other shows that most of the effort is still software engineering.</p>
+            <span class="pub-link">On LinkedIn
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="pub-card reveal" href="https://www.linkedin.com/pulse/resumo-comentado-o-agente-%C3%A9-c%C3%B3digo-em-volta-do-modelo-joely-silva-hiv2e/" target="_blank" rel="noopener" data-od-id="pub-agente-codigo">
+            <span class="pub-top"><span>LinkedIn</span><span>2026</span></span>
+            <h3>Commented summary: the agent is the code around the model</h3>
+            <p>The problem is almost never the model. Two books explain that the agent is the model plus the harness, or an LLM inside a state machine. That difference decides the architecture.</p>
+            <span class="pub-link">On LinkedIn
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="pub-card reveal" href="https://www.linkedin.com/pulse/resumo-comentado-dois-livros-de-prompt-duas-respostas-joely-silva-ex1ge/" target="_blank" rel="noopener" data-od-id="pub-prompting">
+            <span class="pub-top"><span>LinkedIn</span><span>2026</span></span>
+            <h3>The 5 Universal Prompting Principles: Future-Proof Your AI</h3>
+            <p>Two prompt books, two answers to "why doesn't it work?". One starts from the mental model; the other brings five principles: direction, format, examples, evaluation and division of work.</p>
+            <span class="pub-link">On LinkedIn
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="pub-card reveal" href="https://www.linkedin.com/pulse/tive-uma-ideia-genial-o-mercado-j%C3%A1-tinha-tido-os-livros-joely-silva-pvzbe/" target="_blank" rel="noopener" data-od-id="pub-ideia-genial">
+            <span class="pub-top"><span>LinkedIn</span><span>2026</span></span>
+            <h3>I had a brilliant idea. The market already had it. The books already fixed it.</h3>
+            <p>I designed an agent that fixes bugs on its own, found out the idea already existed (self healing) and still came out ahead: the value was in the path and in what the books had already mapped.</p>
+            <span class="pub-link">On LinkedIn
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+          <a class="pub-card reveal" href="https://medium.com/@sjoely131/hateoas-nunca-foi-in%C3%BAtil-s%C3%B3-estava-esperando-pela-ia-1fff1fa8c5a4" target="_blank" rel="noopener" data-od-id="pub-hateoas">
+            <span class="pub-top"><span>Medium</span><span>2025</span></span>
+            <h3>HATEOAS Was Never Useless, It Was Waiting for AI</h3>
+            <p>Architecture that combines HATEOAS with AI agents and MCP: service discovery through hypermedia, MCP servers as capability providers and agents deciding between APIs.</p>
+            <span class="pub-link">On Medium
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" data-od-id="contato">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk.</h2>
+          <p class="lead">Want to talk about agents in production, RAG or OpenCode? Reach me by email or phone.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:sjoely131@gmail.com">Send email
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+            </a>
+            <a class="btn btn-line-dark" href="curriculo-joely-silva.html">See résumé</a>
+          </div>
+        </div>
+        <div class="contact-list">
+          <div class="contact-row"><span>E-mail</span><a href="mailto:sjoely131@gmail.com">sjoely131@gmail.com</a></div>
+          <div class="contact-row"><span>Phone</span><a href="tel:+5588981522648">+55 (88) 98152-2648</a></div>
+          <div class="contact-row"><span>Local</span><span>Juazeiro do Norte, Ceará · remote</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container footer-grid">
+      <span>© 2026 Joely Silva · Built with HTML, CSS and GSAP.</span>
+      <nav aria-label="Rodapé">
+        <a href="#sobre">About</a>
+        <a href="#trajetoria">Timeline</a>
+        <a href="#projetos">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#publicacoes">Publications</a>
+      </nav>
+      <div class="footer-contacts">
+        <a href="mailto:sjoely131@gmail.com">sjoely131@gmail.com</a>
+        <a href="tel:+5588981522648">+55 (88) 98152-2648</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var gsap = window.gsap;
+      var ST = window.ScrollTrigger;
+      var useMotion = !!gsap && !reduce;
+
+      function storeGet(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function storeSet(key, value) {
+        try { window.localStorage.setItem(key, value); } catch (e) {}
+      }
+
+      var items = Array.prototype.slice.call(document.querySelectorAll(".tl-item"));
+      var groups = Array.prototype.slice.call(document.querySelectorAll(".tl-group"));
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+      var count = document.getElementById("filter-count");
+      var filterName = { all: "All", work: "Work", project: "Projects" };
+
+      function refreshST() {
+        if (!ST) return;
+        window.clearTimeout(refreshST.timer);
+        refreshST.timer = window.setTimeout(function () { ST.refresh(); }, 450);
+      }
+
+      function setPanel(item, open) {
+        var head = item.querySelector(".tl-head");
+        var inner = item.querySelector(".tl-inner");
+        item.classList.toggle("open", open);
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+        if (inner) {
+          if (open) { inner.removeAttribute("inert"); }
+          else { inner.setAttribute("inert", ""); }
+        }
+      }
+
+      function saveOpen() {
+        var ids = items.filter(function (i) { return i.classList.contains("open"); })
+                       .map(function (i) { return i.dataset.id; });
+        storeSet("portfolio-joely:open", ids.join(","));
+      }
+
+      items.forEach(function (item) {
+        var head = item.querySelector(".tl-head");
+        var inner = item.querySelector(".tl-inner");
+        if (inner && !item.classList.contains("open")) inner.setAttribute("inert", "");
+        head.addEventListener("click", function () {
+          setPanel(item, !item.classList.contains("open"));
+          saveOpen();
+          refreshST();
+        });
+      });
+
+      var savedOpen = storeGet("portfolio-joely:open");
+      if (savedOpen !== null) {
+        var openIds = savedOpen ? savedOpen.split(",") : [];
+        items.forEach(function (item) { setPanel(item, openIds.indexOf(item.dataset.id) !== -1); });
+      }
+
+      function applyFilter(kind, animate) {
+        filterButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", button.dataset.filter === kind ? "true" : "false");
+        });
+        var visible = [];
+        items.forEach(function (item) {
+          var show = kind === "all" || item.dataset.kind === kind;
+          item.hidden = !show;
+          if (show) visible.push(item);
+        });
+        groups.forEach(function (group) {
+          group.hidden = !group.querySelector(".tl-item:not([hidden])");
+        });
+        if (kind === "all") count.textContent = "12 milestones · 6 jobs · 6 projects";
+        if (kind === "work") count.textContent = "6 jobs across the timeline";
+        if (kind === "project") count.textContent = "6 projects across the timeline";
+        storeSet("portfolio-joely:filter", kind);
+        if (animate && useMotion) {
+          gsap.fromTo(visible, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.03, ease: "power2.out", overwrite: true });
+        }
+        refreshST();
+      }
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          applyFilter(button.dataset.filter, true);
+        });
+      });
+
+      var savedFilter = storeGet("portfolio-joely:filter");
+      if (savedFilter && filterName[savedFilter]) applyFilter(savedFilter, false);
+
+      if (useMotion) {
+        if (ST) gsap.registerPlugin(ST);
+        gsap.from(".hero-copy > *", { y: 26, duration: 0.8, stagger: 0.08, ease: "power3.out" });
+        gsap.from(".ficha", { y: 30, duration: 0.9, delay: 0.12, ease: "power3.out" });
+
+        if (ST) {
+          gsap.utils.toArray(".reveal").forEach(function (el) {
+            gsap.from(el, {
+              y: 26, duration: 0.7, ease: "power2.out", immediateRender: false,
+              scrollTrigger: { trigger: el, start: "top 90%", once: true }
+            });
+          });
+          var rail = document.querySelector(".timeline");
+          var progress = document.getElementById("tl-progress");
+          if (rail && progress) {
+            gsap.fromTo(progress, { scaleY: 0 }, {
+              scaleY: 1, ease: "none",
+              scrollTrigger: { trigger: rail, start: "top 65%", end: "bottom 85%", scrub: 0.5 }
+            });
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

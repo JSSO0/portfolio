@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "curriculo-joely-silva.html",
+  "entry": "curriculo-joely-silva.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-11T17:04:58.266Z",
+  "updatedAt": "2026-12-11T17:04:58.266Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
